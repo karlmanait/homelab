@@ -133,6 +133,12 @@ echo "Setting up static IP via systemd-networkd..."
 sudo mkdir -p ${MOUNT_TARGET}/fs/etc/systemd/network
 sudo cp ${config_files}/10-end0.network ${MOUNT_TARGET}/fs/etc/systemd/network/10-end0.network
 
+# expose the GPIO2/GPIO3 i2c bus as /dev/i2c-arm (used by the scd40 sensor)
+echo "Enabling I2C (GPIO2/GPIO3)..."
+sudo cp ${config_files}/i2c.conf ${MOUNT_TARGET}/fs/etc/modules-load.d/i2c.conf
+sudo mkdir -p ${MOUNT_TARGET}/fs/etc/udev/rules.d
+sudo cp ${config_files}/60-i2c-arm.rules ${MOUNT_TARGET}/fs/etc/udev/rules.d/60-i2c-arm.rules
+
 
 # unmount and cleanup
 echo "Unmounting and cleaning up..."

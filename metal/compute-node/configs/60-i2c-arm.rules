@@ -1,0 +1,2 @@
+# stable name for the GPIO2/GPIO3 i2c bus, its number depends on probe order (i2c-3 on the debian kernel)
+SUBSYSTEM=="i2c-dev", ATTR{name}=="bcm2835 (i2c@7e804000)", SYMLINK+="i2c-arm"

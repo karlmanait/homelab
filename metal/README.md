@@ -39,6 +39,25 @@ $ sudo apt install qemu-user-static binfmt-support parted gdisk
 1. Setup initial boot configuration<br/>
 `$ make compute-node/post-flash-setup`
 
+### SCD40 sensor wiring
+The SCD40 (CO2, temperature, humidity) connects to the I2C pins on the GPIO header. Wire it with the Pi powered off,
+or if hot-plugging, connect GND first and VCC last. Pin 1 has the square solder pad, odd pins are on the inner row.
+
+| SCD40 | Pi 4 physical pin |
+|-------|-------------------|
+| VCC   | 1 (3.3V)          |
+| SDA   | 3 (GPIO2)         |
+| SCL   | 5 (GPIO3)         |
+| GND   | 9 (GND)           |
+
+The post-flash setup loads `i2c-dev` and exposes this bus as `/dev/i2c-arm` (see `compute-node/configs/60-i2c-arm.rules`).
+On the Debian kernel it is `i2c-3`, not `i2c-1` like on Raspberry Pi OS. `i2c-0`/`i2c-1` are the HDMI buses and show
+every address as present when scanned. Verify the sensor shows up at `62`:
+```
+$ sudo apt install i2c-tools
+$ sudo i2cdetect -y 3
+```
+
 
 ## IP Cam
 Flash Raspberry Pi OS Lite (32-bit) for the Pi Zero W and configure initial settings, including SSH, WiFi and IP configuration.
