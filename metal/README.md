@@ -39,6 +39,10 @@ $ sudo apt install qemu-user-static binfmt-support parted gdisk
 1. Setup initial boot configuration<br/>
 `$ make compute-node/post-flash-setup`
 
+### I2C
+The post-flash setup loads `i2c-dev` and exposes the GPIO2/GPIO3 I2C bus as `/dev/i2c-arm`
+(see `compute-node/configs/60-i2c-arm.rules`), used by the SCD40 sensor. For wiring, see `services/prometheus-grafana/README.md`.
+
 
 ## IP Cam
 Flash Raspberry Pi OS Lite (32-bit) for the Pi Zero W and configure initial settings, including SSH, WiFi and IP configuration.

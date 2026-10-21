@@ -36,9 +36,16 @@ flowchart LR
         subgraph prom_internal["prometheus-internal network"]
             node_exporter["node_exporter<br/>:9100"]
             cadvisor["cadvisor<br/>:8080"]
+            scd40_exporter["scd40_exporter<br/>:9123"]
         end
         prometheus -.->|"scrapes metrics"| node_exporter
         prometheus -.->|"scrapes metrics"| cadvisor
+        prometheus -.->|"scrapes metrics"| scd40_exporter
+
+        subgraph gpio["GPIO header (I2C)"]
+            scd40["SCD40 sensor<br/>0x62"]
+        end
+        scd40_exporter -->|"/dev/i2c-arm"| scd40
     end
 
     subgraph home_lan["Home LAN"]
@@ -100,13 +107,16 @@ Tailscale network.
 
 ### Monitoring (Prometheus + Grafana)
 
-Prometheus scrapes metrics from three sources:
+Prometheus scrapes metrics from four sources:
 - **node_exporter** (`prometheus-internal` network) — CPU temperature, RAM, disk,
   network I/O, load average
 - **cAdvisor** (`prometheus-internal` network) — per-container CPU, memory, network,
   and block I/O
 - **Caddy** (`homelab` network) — request rate, latency percentiles, status codes,
   bytes in/out, concurrent requests
+- **scd40_exporter** (`prometheus-internal` network) — CO2, temperature and relative
+  humidity from the SCD40 sensor on the compute node's I2C bus (`/dev/i2c-arm`, see
+  `prometheus-grafana/README.md` for wiring). Set `TEMPERATURE_OFFSET` to correct for heat from the Pi
 
 Grafana is exposed via Caddy at a subdomain and auto-provisioned with dashboards
 from `prometheus-grafana/grafana/dashboards/`. The `prometheus-internal` network
