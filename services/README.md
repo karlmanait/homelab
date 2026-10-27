@@ -22,6 +22,7 @@ flowchart LR
             papra["papra<br/>:1221"]
             grafana["grafana<br/>:3000"]
             prometheus["prometheus<br/>:9090"]
+            adguardhome["adguardhome<br/>:53 (DNS)<br/>:3000 (admin)"]
         end
 
         subgraph immich_internal["immich-internal network"]
@@ -50,8 +51,11 @@ flowchart LR
 
     subgraph home_lan["Home LAN"]
         ip_cam["ip-cam (Pi Zero W)<br/>MediaMTX :8322 (RTSPS)"]
+        smart_tv["Smart TV"]
     end
     frigate -->|"RTSPS pull"| ip_cam
+    smart_tv -->|"DNS :53"| adguardhome
+    smart_tv -->|"HTTPS via LAN"| caddy
 
     user -->|"HTTPS via Tailscale"| caddy
 
@@ -62,6 +66,7 @@ flowchart LR
     caddy -->|"papra subdomain"| papra
     caddy -->|"grafana subdomain"| grafana
     caddy -->|"frigate subdomain"| frigate
+    caddy -->|"adguard subdomain"| adguardhome
 
     prometheus -.->|"scrapes metrics"| caddy
     grafana -->|"queries :9090"| prometheus
@@ -104,6 +109,16 @@ this address.
 This means even though Caddy obtains publicly trusted Let's Encrypt certificates,
 the services remain private and accessible only to authorized devices on the
 Tailscale network.
+
+### Local DNS (AdGuard Home)
+
+Devices on the home LAN that can't run Tailscale (e.g. the Smart TV) use AdGuard Home on
+the compute node as their DNS server (port **53**). A DNS rewrite resolves `*.mydomain.com`
+to the compute node's **LAN IP** (e.g. `192.168.1.40`) instead of the Tailscale IP, so these
+devices reach Caddy directly over the LAN with the same Let's Encrypt certificates.
+
+AdGuard Home also blocks known ad and tracker domains and keeps a query log of every DNS
+request per client. See `adguardhome/README.md` for setup.
 
 ### Monitoring (Prometheus + Grafana)
 

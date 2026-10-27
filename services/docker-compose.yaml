@@ -11,3 +11,4 @@ include:
   - jellyfin/docker-compose.yaml
   - storyteller/docker-compose.yaml
   - frigate/docker-compose.yaml
+  - adguardhome/docker-compose.yaml

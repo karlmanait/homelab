@@ -36,3 +36,7 @@ services/storyteller/data/
 services/frigate/media/
 services/frigate/config/*
 !services/frigate/config/config.yml
+
+# AdGuard Home data
+services/adguardhome/work/
+services/adguardhome/conf/
