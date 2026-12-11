@@ -3,9 +3,10 @@ name: homelab
 
 services:
   papra:
-    image: ghcr.io/papra-hq/papra:26.6.2-root
+    image: ghcr.io/papra-hq/papra:26.6.2-rootless
     container_name: papra
     restart: unless-stopped
+    user: "1000:1000"
     env_file: .env
     volumes:
       - ./app-data:/app/app-data
