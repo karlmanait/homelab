@@ -20,11 +20,8 @@
 
   encode gzip
 
-  # Notifications redirected to the WebSocket server
-  reverse_proxy /notifications/hub vaultwarden:3012
-
-  # Proxy everything else to vaultwarden
-  reverse_proxy vaultwarden:80
+  # Also carries WebSocket notifications (/notifications/hub)
+  reverse_proxy vaultwarden:8080
 }
 
 {$IMMICH_DOMAIN}:443 {
