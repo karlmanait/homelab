@@ -1,0 +1,20 @@
+---
+name: homelab
+
+services:
+  adguardhome:
+    image: adguard/adguardhome:v0.107.79
+    container_name: adguardhome
+    restart: always
+    ports:
+      - 53:53/tcp
+      - 53:53/udp
+    volumes:
+      - ./work:/opt/adguardhome/work
+      - ./conf:/opt/adguardhome/conf
+    networks:
+      - homelab
+
+networks:
+  homelab:
+    external: true
