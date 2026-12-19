@@ -6,8 +6,11 @@ services:
     image: vaultwarden/server:alpine
     container_name: vaultwarden
     restart: always
+    user: "1000:1000"
     environment:
-      WEBSOCKER_ENABLED: "true"
+      # Non-root can't bind ports below 1024, so listen on 8080 instead of 80.
+      # WebSocket notifications are served on this same port.
+      ROCKET_PORT: "8080"
     volumes:
       - ${DATA_DIR}:/data
     networks:
