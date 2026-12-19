@@ -149,3 +149,21 @@
 
   reverse_proxy adguardhome:3000
 }
+
+{$MEALIE_DOMAIN}:443 {
+  log {
+    level INFO
+    output file {$LOG_FILE} {
+      roll_size 10MB
+      roll_keep 10
+    }
+  }
+
+  tls {
+    dns route53
+  }
+
+  encode gzip
+
+  reverse_proxy mealie:9000
+}

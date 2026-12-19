@@ -12,3 +12,4 @@ include:
   - storyteller/docker-compose.yaml
   - frigate/docker-compose.yaml
   - adguardhome/docker-compose.yaml
+  - mealie/docker-compose.yaml

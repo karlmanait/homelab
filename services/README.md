@@ -23,6 +23,7 @@ flowchart LR
             grafana["grafana<br/>:3000"]
             prometheus["prometheus<br/>:9090"]
             adguardhome["adguardhome<br/>:53 (DNS)<br/>:3000 (admin)"]
+            mealie["mealie<br/>:9000"]
         end
 
         subgraph immich_internal["immich-internal network"]
@@ -67,6 +68,7 @@ flowchart LR
     caddy -->|"grafana subdomain"| grafana
     caddy -->|"frigate subdomain"| frigate
     caddy -->|"adguard subdomain"| adguardhome
+    caddy -->|"mealie subdomain"| mealie
 
     prometheus -.->|"scrapes metrics"| caddy
     grafana -->|"queries :9090"| prometheus

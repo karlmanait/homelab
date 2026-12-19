@@ -40,3 +40,6 @@ services/frigate/config/*
 # AdGuard Home data
 services/adguardhome/work/
 services/adguardhome/conf/
+
+# Mealie data
+services/mealie/data/

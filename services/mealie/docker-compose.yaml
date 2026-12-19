@@ -1,0 +1,23 @@
+---
+name: homelab
+
+services:
+  mealie:
+    image: ghcr.io/mealie-recipes/mealie:v3.33.0
+    container_name: mealie
+    restart: unless-stopped
+    user: "1000:1000"
+    env_file: .env
+    volumes:
+      - ./data:/app/data
+    deploy:
+      resources:
+        limits:
+          # Python pre-allocates memory and idles high without a limit
+          memory: 1000M
+    networks:
+      - homelab
+
+networks:
+  homelab:
+    external: true
